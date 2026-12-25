@@ -172,17 +172,22 @@ class Renderer:
         rvec = np.cross(f, up)
         self.m.vis.global_.fovy = 78
         self.wrist.update_scene(self.d, camera=self.cam, scene_option=self.opt)
-        sc = self.wrist.scene.camera[0]
-        sc.pos[:] = campos
-        sc.forward[:] = f
-        sc.up[:] = up
+        # 同时覆盖 camera[0]/[1]：单目渲染取左右眼平均位姿，
+        # 只覆盖 [0] 会与第三人称自由相机平均成自拍杆视角
+        for _i in (0, 1):
+            sc = self.wrist.scene.camera[_i]
+            sc.pos[:] = campos
+            sc.forward[:] = f
+            sc.up[:] = up
         near = 0.01
         t = math.tan(math.radians(78 / 2)) * near
-        sc.frustum_near = near
-        sc.frustum_far = 3.0
-        sc.frustum_top = t
-        sc.frustum_bottom = -t
-        sc.frustum_center = 0.0
+        for _i in (0, 1):
+            sc = self.wrist.scene.camera[_i]
+            sc.frustum_near = near
+            sc.frustum_far = 3.0
+            sc.frustum_top = t
+            sc.frustum_bottom = -t
+            sc.frustum_center = 0.0
         wrist = bg_gradient(self.wrist.render())
         wrist = floor_grid(wrist, campos, f, rvec, up, 78)
         return left, wrist
