@@ -1,0 +1,1997 @@
+{
+  "summary": {
+    "n": 20,
+    "lift_rate": 0.9,
+    "place_rate": 0.7,
+    "skills": {
+      "search_observe": {
+        "calls": 20,
+        "success": 10,
+        "reasons": {
+          "None": 20
+        }
+      },
+      "grasp_ground": {
+        "calls": 20,
+        "success": 7,
+        "reasons": {
+          "end_miss": 12,
+          "None": 7,
+          "empty_grasp": 1
+        }
+      },
+      "carry_avoid": {
+        "calls": 15,
+        "success": 0,
+        "reasons": {
+          "slip": 15
+        }
+      },
+      "place_ground": {
+        "calls": 0,
+        "success": 0,
+        "reasons": {}
+      },
+      "retry": {
+        "calls": 23,
+        "success": 8,
+        "reasons": {
+          "None": 8,
+          "empty_grasp": 6,
+          "end_miss": 9
+        }
+      },
+      "home": {
+        "calls": 20,
+        "success": 20,
+        "reasons": {
+          "None": 20
+        }
+      }
+    },
+    "carry_segments": {
+      "n": 15,
+      "holding_true": 0,
+      "near_true": 15,
+      "both_true": 0,
+      "min_dist_lt_10cm": 15,
+      "end_dist_cm_median": 3.752119233537312,
+      "min_dist_cm_median": 2.6322247015939686,
+      "cube_true_dist_cm_median": 2.7192670649252713,
+      "target_est_err_cm_median": 1.5842894566928378,
+      "q5_end_median": -0.17452946315901455,
+      "steps_median": 89.0
+    },
+    "search_err_cm": [
+      0.7,
+      1.3,
+      0.7,
+      2.9,
+      2.1,
+      4.0,
+      2.0,
+      25.3,
+      4.6,
+      22.0,
+      3.0,
+      5.2,
+      2.9,
+      6.8,
+      4.4,
+      4.7,
+      7.4,
+      4.7,
+      2.3,
+      22.0
+    ],
+    "search_visible": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      true,
+      false,
+      true,
+      false,
+      true,
+      false,
+      false,
+      true,
+      true,
+      false,
+      false,
+      false,
+      true,
+      false
+    ]
+  },
+  "episodes": [
+    {
+      "i": 0,
+      "cube_xy": [
+        0.3078825017580272,
+        -0.09177038336899676
+      ],
+      "target": [
+        0.2970858234759588,
+        0.15252345544453205
+      ],
+      "lifted": true,
+      "placed": true,
+      "place_err_m": 0.01194431787639231,
+      "attempts": 2,
+      "collided": true,
+      "skill_calls": [
+        {
+          "skill": "search_observe",
+          "status": "success",
+          "steps": 39,
+          "wall_s": 0.14,
+          "attempt": 1,
+          "search_err_m": 0.007180940298861295,
+          "cube_visible": true,
+          "cube_est": [
+            0.3053186508827856,
+            -0.09517647898939266,
+            0.018000000000000016
+          ],
+          "target_est": [
+            0.29615910548811475,
+            0.1475151189243358
+          ]
+        },
+        {
+          "skill": "grasp_ground",
+          "status": "failed",
+          "steps": 319,
+          "wall_s": 1.155,
+          "attempt": 1,
+          "reason": "end_miss",
+          "end_err_est_m": 0.030291439004862055,
+          "pitch_deg": 38.65685947540545,
+          "hover_err_m": 0.01657265184028538
+        },
+        {
+          "skill": "retry",
+          "status": "success",
+          "steps": 538,
+          "wall_s": 1.838,
+          "attempt": 2,
+          "reason": null,
+          "end_err_est_m": 0.021777097071715767,
+          "pitch_deg": 42.740443031557746,
+          "hover_err_m": 0.029486336790272596,
+          "retry_reason": "regrasp",
+          "mode": "ground"
+        },
+        {
+          "skill": "carry_avoid",
+          "status": "failed",
+          "steps": 99,
+          "wall_s": 0.341,
+          "attempt": 2,
+          "reason": "slip"
+        },
+        {
+          "skill": "home",
+          "status": "success",
+          "steps": 180,
+          "wall_s": 0.584,
+          "attempt": 2,
+          "joint_err_rad": 0.0017368753958418386,
+          "collision_steps": 5
+        }
+      ],
+      "carry_segments": [
+        {
+          "steps": 99,
+          "tip_target_est_start_m": 0.23689139044557672,
+          "tip_target_est_end_m": 0.042711132733910494,
+          "tip_target_est_min_m": 0.029404995141628212,
+          "argmin_step_in_seg": 24,
+          "cube_true_end": [
+            0.30858913942099186,
+            0.14930779815484152,
+            0.017973617332486317
+          ],
+          "cube_true_xy_dist_target_m": 0.011944317876546647,
+          "cube_true_z_min_after30": 0.01421115339377607,
+          "cube_est_end": null,
+          "target_est_end": [
+            0.2824905665809737,
+            0.1419484968074312
+          ],
+          "target_est_err_m": 0.01802363098842748,
+          "q5_end": -0.17452981184318625,
+          "holding_criterion": false,
+          "near_criterion": true
+        }
+      ]
+    },
+    {
+      "i": 1,
+      "cube_xy": [
+        0.2938288076342778,
+        -0.004908742337078609
+      ],
+      "target": [
+        0.2631044770510946,
+        0.10289033032176823
+      ],
+      "lifted": true,
+      "placed": true,
+      "place_err_m": 0.029973745576397624,
+      "attempts": 1,
+      "collided": false,
+      "skill_calls": [
+        {
+          "skill": "search_observe",
+          "status": "success",
+          "steps": 39,
+          "wall_s": 0.129,
+          "attempt": 1,
+          "search_err_m": 0.01295904533498662,
+          "cube_visible": true,
+          "cube_est": [
+            0.2905287843922434,
+            -0.007123824930091225,
+            0.018000000000000016
+          ],
+          "target_est": [
+            0.2642673178859006,
+            0.10599531973147153
+          ]
+        },
+        {
+          "skill": "grasp_ground",
+          "status": "success",
+          "steps": 553,
+          "wall_s": 1.918,
+          "attempt": 1,
+          "reason": null,
+          "end_err_est_m": 0.039467665815171,
+          "pitch_deg": 46.8600508782839,
+          "hover_err_m": 0.18158374228866173
+        },
+        {
+          "skill": "carry_avoid",
+          "status": "failed",
+          "steps": 93,
+          "wall_s": 0.317,
+          "attempt": 1,
+          "reason": "slip"
+        },
+        {
+          "skill": "home",
+          "status": "success",
+          "steps": 180,
+          "wall_s": 0.604,
+          "attempt": 1,
+          "joint_err_rad": 0.0017368827522679575,
+          "collision_steps": 0
+        }
+      ],
+      "carry_segments": [
+        {
+          "steps": 93,
+          "tip_target_est_start_m": 0.15472580349221884,
+          "tip_target_est_end_m": 0.060593370879336694,
+          "tip_target_est_min_m": 0.05877396620988776,
+          "argmin_step_in_seg": 86,
+          "cube_true_end": [
+            0.2918171698397755,
+            0.11149304481847422,
+            0.0179736173324863
+          ],
+          "cube_true_xy_dist_target_m": 0.029973745576570936,
+          "cube_true_z_min_after30": 0.017427778404024066,
+          "cube_est_end": null,
+          "target_est_end": [
+            0.2514833996014124,
+            0.08734087540562616
+          ],
+          "target_est_err_m": 0.019412238131669566,
+          "q5_end": -0.17452946315901455,
+          "holding_criterion": false,
+          "near_criterion": true
+        }
+      ]
+    },
+    {
+      "i": 2,
+      "cube_xy": [
+        0.28600644500512257,
+        -0.13102226364181196
+      ],
+      "target": [
+        0.300796151655474,
+        0.11388103542175747
+      ],
+      "lifted": true,
+      "placed": true,
+      "place_err_m": 0.027192670672409238,
+      "attempts": 2,
+      "collided": false,
+      "skill_calls": [
+        {
+          "skill": "search_observe",
+          "status": "success",
+          "steps": 39,
+          "wall_s": 0.139,
+          "attempt": 1,
+          "search_err_m": 0.006778478554293952,
+          "cube_visible": true,
+          "cube_est": [
+            0.28489613756079807,
+            -0.1366026520346126,
+            0.018000000000000016
+          ],
+          "target_est": [
+            0.2976923907232051,
+            0.11134694523206934
+          ]
+        },
+        {
+          "skill": "grasp_ground",
+          "status": "failed",
+          "steps": 431,
+          "wall_s": 1.54,
+          "attempt": 1,
+          "reason": "end_miss",
+          "end_err_est_m": 0.05479324829000149,
+          "pitch_deg": 25.32740374488433,
+          "hover_err_m": 0.021018857507523036
+        },
+        {
+          "skill": "retry",
+          "status": "success",
+          "steps": 292,
+          "wall_s": 1.043,
+          "attempt": 2,
+          "reason": null,
+          "end_err_est_m": 0.03541096028762376,
+          "pitch_deg": 40.653785506817016,
+          "hover_err_m": 0.02171857436816885,
+          "retry_reason": "regrasp",
+          "mode": "ground"
+        },
+        {
+          "skill": "carry_avoid",
+          "status": "failed",
+          "steps": 105,
+          "wall_s": 0.453,
+          "attempt": 2,
+          "reason": "slip"
+        },
+        {
+          "skill": "home",
+          "status": "success",
+          "steps": 180,
+          "wall_s": 0.681,
+          "attempt": 2,
+          "joint_err_rad": 0.001736882752248857,
+          "collision_steps": 0
+        }
+      ],
+      "carry_segments": [
+        {
+          "steps": 105,
+          "tip_target_est_start_m": 0.2375691515234358,
+          "tip_target_est_end_m": 0.045318527232239905,
+          "tip_target_est_min_m": 0.030342558122763187,
+          "argmin_step_in_seg": 44,
+          "cube_true_end": [
+            0.31889493459345186,
+            0.13417574885168035,
+            0.017973617192561648
+          ],
+          "cube_true_xy_dist_target_m": 0.027192670649252713,
+          "cube_true_z_min_after30": 0.017231616567449835,
+          "cube_est_end": null,
+          "target_est_end": [
+            0.2836051365267427,
+            0.09710276141749825
+          ],
+          "target_est_err_m": 0.02402168769504487,
+          "q5_end": -0.1745294684805068,
+          "holding_criterion": false,
+          "near_criterion": true
+        }
+      ]
+    },
+    {
+      "i": 3,
+      "cube_xy": [
+        0.30478044492790424,
+        -0.023476755106798558
+      ],
+      "target": [
+        0.2743276272360065,
+        0.10999417471167072
+      ],
+      "lifted": true,
+      "placed": false,
+      "place_err_m": 0.11450049318325069,
+      "attempts": 3,
+      "collided": false,
+      "skill_calls": [
+        {
+          "skill": "search_observe",
+          "status": "success",
+          "steps": 39,
+          "wall_s": 0.137,
+          "attempt": 1,
+          "search_err_m": 0.028659166777354386,
+          "cube_visible": true,
+          "cube_est": [
+            0.30297193313565374,
+            -0.026162088842704705,
+            0.018000000000000016
+          ],
+          "target_est": [
+            0.288032687829604,
+            0.10799259834057537
+          ]
+        },
+        {
+          "skill": "grasp_ground",
+          "status": "failed",
+          "steps": 343,
+          "wall_s": 1.27,
+          "attempt": 1,
+          "reason": "end_miss",
+          "end_err_est_m": 0.022460874979439664,
+          "pitch_deg": 35.97466657229684,
+          "hover_err_m": 0.024828071017019716
+        },
+        {
+          "skill": "retry",
+          "status": "failed",
+          "steps": 484,
+          "wall_s": 1.777,
+          "attempt": 2,
+          "reason": "empty_grasp",
+          "hover_err_m": 0.19544316806260711,
+          "cube_z_est": 0.017999999999999988,
+          "retry_reason": "regrasp",
+          "mode": "ground"
+        },
+        {
+          "skill": "retry",
+          "status": "failed",
+          "steps": 484,
+          "wall_s": 1.797,
+          "attempt": 3,
+          "reason": "empty_grasp",
+          "hover_err_m": 0.1907315886379746,
+          "cube_z_est": 0.018000000000000016,
+          "retry_reason": "regrasp",
+          "mode": "ground"
+        },
+        {
+          "skill": "home",
+          "status": "success",
+          "steps": 180,
+          "wall_s": 0.628,
+          "attempt": 3,
+          "joint_err_rad": 0.0017368827498947701,
+          "collision_steps": 0
+        }
+      ],
+      "carry_segments": []
+    },
+    {
+      "i": 4,
+      "cube_xy": [
+        0.31612892123875125,
+        -0.0904409693021157
+      ],
+      "target": [
+        0.24274419772534092,
+        0.13240627547210454
+      ],
+      "lifted": true,
+      "placed": true,
+      "place_err_m": 0.03138293327109594,
+      "attempts": 1,
+      "collided": false,
+      "skill_calls": [
+        {
+          "skill": "search_observe",
+          "status": "success",
+          "steps": 43,
+          "wall_s": 0.147,
+          "attempt": 1,
+          "search_err_m": 0.02146377097008786,
+          "cube_visible": true,
+          "cube_est": [
+            0.3137679100821497,
+            -0.09860635369267115,
+            0.018000000000000016
+          ],
+          "target_est": [
+            0.27160518677438183,
+            0.12841056828304587
+          ]
+        },
+        {
+          "skill": "grasp_ground",
+          "status": "success",
+          "steps": 339,
+          "wall_s": 1.245,
+          "attempt": 1,
+          "reason": null,
+          "end_err_est_m": 0.030939102401706928,
+          "pitch_deg": 43.36431526667563,
+          "hover_err_m": 0.02470943073254368
+        },
+        {
+          "skill": "carry_avoid",
+          "status": "failed",
+          "steps": 89,
+          "wall_s": 0.301,
+          "attempt": 1,
+          "reason": "slip"
+        },
+        {
+          "skill": "home",
+          "status": "success",
+          "steps": 180,
+          "wall_s": 0.59,
+          "attempt": 1,
+          "joint_err_rad": 0.0017368827523135315,
+          "collision_steps": 0
+        }
+      ],
+      "carry_segments": [
+        {
+          "steps": 89,
+          "tip_target_est_start_m": 0.23414590798104098,
+          "tip_target_est_end_m": 0.06588851780182362,
+          "tip_target_est_min_m": 0.05824477880664949,
+          "argmin_step_in_seg": 78,
+          "cube_true_end": [
+            0.274002741839064,
+            0.13519767664337667,
+            0.017973617332486327
+          ],
+          "cube_true_xy_dist_target_m": 0.03138293326966984,
+          "cube_true_z_min_after30": 0.017144990555619497,
+          "cube_est_end": null,
+          "target_est_end": [
+            0.2313878415989165,
+            0.11840930063522491
+          ],
+          "target_est_err_m": 0.018024486929020166,
+          "q5_end": -0.174529512152216,
+          "holding_criterion": false,
+          "near_criterion": true
+        }
+      ]
+    },
+    {
+      "i": 5,
+      "cube_xy": [
+        0.31640107506485765,
+        0.0460682556815738
+      ],
+      "target": [
+        0.25363122908169333,
+        -0.16711746028807256
+      ],
+      "lifted": true,
+      "placed": true,
+      "place_err_m": 0.011501374474105316,
+      "attempts": 1,
+      "collided": false,
+      "skill_calls": [
+        {
+          "skill": "search_observe",
+          "status": "failed",
+          "steps": 90,
+          "wall_s": 0.292,
+          "attempt": 1,
+          "search_err_m": 0.0395481077276702,
+          "cube_visible": false,
+          "cube_est": null,
+          "target_est": [
+            0.2826834344888203,
+            -0.1698154666829518
+          ]
+        },
+        {
+          "skill": "grasp_ground",
+          "status": "success",
+          "steps": 342,
+          "wall_s": 1.245,
+          "attempt": 1,
+          "reason": null,
+          "end_err_est_m": 0.0855745692549366,
+          "pitch_deg": 52.764146947531806,
+          "hover_err_m": 0.02016198995479141
+        },
+        {
+          "skill": "carry_avoid",
+          "status": "failed",
+          "steps": 75,
+          "wall_s": 0.259,
+          "attempt": 1,
+          "reason": "slip"
+        },
+        {
+          "skill": "home",
+          "status": "success",
+          "steps": 180,
+          "wall_s": 0.576,
+          "attempt": 1,
+          "joint_err_rad": 0.0017368827408377862,
+          "collision_steps": 0
+        }
+      ],
+      "carry_segments": [
+        {
+          "steps": 75,
+          "tip_target_est_start_m": 0.13361512492159824,
+          "tip_target_est_end_m": 0.04772946732672338,
+          "tip_target_est_min_m": 0.001249223319167688,
+          "argmin_step_in_seg": 63,
+          "cube_true_end": [
+            0.2640974418415661,
+            -0.1623488121201544,
+            0.017973617332486428
+          ],
+          "cube_true_xy_dist_target_m": 0.011501374478048807,
+          "cube_true_z_min_after30": 0.017848116072682673,
+          "cube_est_end": null,
+          "target_est_end": [
+            0.24181361029804202,
+            -0.1657011494847038
+          ],
+          "target_est_err_m": 0.011902186774179247,
+          "q5_end": -0.17452917935546,
+          "holding_criterion": false,
+          "near_criterion": true
+        }
+      ]
+    },
+    {
+      "i": 6,
+      "cube_xy": [
+        0.26658119022723903,
+        -0.11986510215666271
+      ],
+      "target": [
+        0.2684614953855515,
+        0.14026025916529106
+      ],
+      "lifted": true,
+      "placed": false,
+      "place_err_m": 0.1157936025370627,
+      "attempts": 3,
+      "collided": false,
+      "skill_calls": [
+        {
+          "skill": "search_observe",
+          "status": "success",
+          "steps": 39,
+          "wall_s": 0.134,
+          "attempt": 1,
+          "search_err_m": 0.0195958816873827,
+          "cube_visible": true,
+          "cube_est": [
+            0.2702188261636718,
+            -0.12352473786531466,
+            0.018000000000000016
+          ],
+          "target_est": [
+            0.28212181909674716,
+            0.13327981170805991
+          ]
+        },
+        {
+          "skill": "grasp_ground",
+          "status": "failed",
+          "steps": 463,
+          "wall_s": 1.725,
+          "attempt": 1,
+          "reason": "end_miss",
+          "end_err_est_m": 0.0554791946487736,
+          "pitch_deg": 26.16979697231453,
+          "hover_err_m": 0.01967269743467618
+        },
+        {
+          "skill": "retry",
+          "status": "failed",
+          "steps": 484,
+          "wall_s": 1.777,
+          "attempt": 2,
+          "reason": "empty_grasp",
+          "hover_err_m": 0.19847321196930792,
+          "cube_z_est": 0.018000000000000016,
+          "retry_reason": "regrasp",
+          "mode": "ground"
+        },
+        {
+          "skill": "retry",
+          "status": "success",
+          "steps": 566,
+          "wall_s": 2.065,
+          "attempt": 3,
+          "reason": null,
+          "end_err_est_m": 0.06027131339436595,
+          "pitch_deg": 46.98918045824026,
+          "hover_err_m": 0.1832172099515273,
+          "retry_reason": "regrasp",
+          "mode": "ground"
+        },
+        {
+          "skill": "carry_avoid",
+          "status": "failed",
+          "steps": 31,
+          "wall_s": 0.116,
+          "attempt": 3,
+          "reason": "slip"
+        },
+        {
+          "skill": "home",
+          "status": "success",
+          "steps": 180,
+          "wall_s": 0.643,
+          "attempt": 3,
+          "joint_err_rad": 0.0017368827522381209,
+          "collision_steps": 0
+        }
+      ],
+      "carry_segments": [
+        {
+          "steps": 31,
+          "tip_target_est_start_m": 0.23907543250622632,
+          "tip_target_est_end_m": 0.07771832194063304,
+          "tip_target_est_min_m": 0.07731253763977179,
+          "argmin_step_in_seg": 29,
+          "cube_true_end": [
+            0.2667515774655202,
+            0.024479282449645954,
+            0.017973617332486317
+          ],
+          "cube_true_xy_dist_target_m": 0.1157936025371091,
+          "cube_true_z_min_after30": 0.017973617332486317,
+          "cube_est_end": null,
+          "target_est_end": [
+            0.26109740156290845,
+            0.13213774679530252
+          ],
+          "target_est_err_m": 0.010963807962077136,
+          "q5_end": -0.1745295034132317,
+          "holding_criterion": false,
+          "near_criterion": true
+        }
+      ]
+    },
+    {
+      "i": 7,
+      "cube_xy": [
+        0.2644850435877091,
+        0.13201184041521852
+      ],
+      "target": [
+        0.309072385937095,
+        -0.13157228335918336
+      ],
+      "lifted": true,
+      "placed": true,
+      "place_err_m": 0.024396796546393023,
+      "attempts": 2,
+      "collided": false,
+      "skill_calls": [
+        {
+          "skill": "search_observe",
+          "status": "failed",
+          "steps": 90,
+          "wall_s": 0.267,
+          "attempt": 1,
+          "search_err_m": 0.253243428779927,
+          "cube_visible": false,
+          "cube_est": null,
+          "target_est": [
+            0.3335293039961458,
+            -0.13599592720175613
+          ]
+        },
+        {
+          "skill": "grasp_ground",
+          "status": "failed",
+          "steps": 422,
+          "wall_s": 1.424,
+          "attempt": 1,
+          "reason": "end_miss",
+          "end_err_est_m": 0.15000000000000002,
+          "pitch_deg": 53.60373553295367,
+          "hover_err_m": 0.051322366671386885
+        },
+        {
+          "skill": "retry",
+          "status": "success",
+          "steps": 466,
+          "wall_s": 1.641,
+          "attempt": 2,
+          "reason": null,
+          "end_err_est_m": 0.051778171401584236,
+          "pitch_deg": 45.87854968255859,
+          "hover_err_m": 0.03452747388888973,
+          "retry_reason": "regrasp",
+          "mode": "ground"
+        },
+        {
+          "skill": "carry_avoid",
+          "status": "failed",
+          "steps": 133,
+          "wall_s": 0.451,
+          "attempt": 2,
+          "reason": "slip"
+        },
+        {
+          "skill": "home",
+          "status": "success",
+          "steps": 180,
+          "wall_s": 0.581,
+          "attempt": 2,
+          "joint_err_rad": 0.0017368827434386825,
+          "collision_steps": 0
+        }
+      ],
+      "carry_segments": [
+        {
+          "steps": 133,
+          "tip_target_est_start_m": 0.11434059091812433,
+          "tip_target_est_end_m": 0.02329201413963355,
+          "tip_target_est_min_m": 0.007819857844199108,
+          "argmin_step_in_seg": 122,
+          "cube_true_end": [
+            0.31843771556982187,
+            -0.10904464959657557,
+            0.017973617332486425
+          ],
+          "cube_true_xy_dist_target_m": 0.02439679655347845,
+          "cube_true_z_min_after30": 0.01747852965119349,
+          "cube_est_end": null,
+          "target_est_end": [
+            0.2896757753012089,
+            -0.1258734085398804
+          ],
+          "target_est_err_m": 0.02021647047251956,
+          "q5_end": -0.1745295508024254,
+          "holding_criterion": false,
+          "near_criterion": true
+        }
+      ]
+    },
+    {
+      "i": 8,
+      "cube_xy": [
+        0.32295268749479883,
+        0.07574615629324635
+      ],
+      "target": [
+        0.27776950930773375,
+        -0.12659274485748925
+      ],
+      "lifted": true,
+      "placed": true,
+      "place_err_m": 0.05087362424179062,
+      "attempts": 3,
+      "collided": false,
+      "skill_calls": [
+        {
+          "skill": "search_observe",
+          "status": "success",
+          "steps": 90,
+          "wall_s": 0.298,
+          "attempt": 1,
+          "search_err_m": 0.04641165848718786,
+          "cube_visible": true,
+          "cube_est": [
+            0.32643333666962926,
+            0.06764280577708977,
+            0.018000000000000016
+          ],
+          "target_est": [
+            0.29693791644304646,
+            -0.13991178679710695
+          ]
+        },
+        {
+          "skill": "grasp_ground",
+          "status": "failed",
+          "steps": 280,
+          "wall_s": 1.037,
+          "attempt": 1,
+          "reason": "end_miss",
+          "end_err_est_m": 0.03436779718265724,
+          "pitch_deg": 30.82689937841175,
+          "hover_err_m": 0.021294792635371613
+        },
+        {
+          "skill": "retry",
+          "status": "failed",
+          "steps": 532,
+          "wall_s": 1.975,
+          "attempt": 2,
+          "reason": "end_miss",
+          "end_err_est_m": 0.01771405234114576,
+          "pitch_deg": 36.98317990321825,
+          "hover_err_m": 0.036188071501079735,
+          "retry_reason": "regrasp",
+          "mode": "ground"
+        },
+        {
+          "skill": "retry",
+          "status": "success",
+          "steps": 544,
+          "wall_s": 2.003,
+          "attempt": 3,
+          "reason": null,
+          "end_err_est_m": 0.02636099622040879,
+          "pitch_deg": 42.43675606340546,
+          "hover_err_m": 0.043887325004106977,
+          "retry_reason": "regrasp",
+          "mode": "ground"
+        },
+        {
+          "skill": "carry_avoid",
+          "status": "failed",
+          "steps": 165,
+          "wall_s": 0.58,
+          "attempt": 3,
+          "reason": "slip",
+          "cube_z_est": 0.018000000000000016
+        },
+        {
+          "skill": "home",
+          "status": "success",
+          "steps": 180,
+          "wall_s": 0.589,
+          "attempt": 3,
+          "joint_err_rad": 0.0017368827423698756,
+          "collision_steps": 0
+        }
+      ],
+      "carry_segments": [
+        {
+          "steps": 165,
+          "tip_target_est_start_m": 0.16620695735320357,
+          "tip_target_est_end_m": 0.0275170544972151,
+          "tip_target_est_min_m": 0.01810815690477564,
+          "argmin_step_in_seg": 146,
+          "cube_true_end": [
+            0.32381581578933005,
+            -0.10496259684833734,
+            0.017973617332486307
+          ],
+          "cube_true_xy_dist_target_m": 0.05087362424179072,
+          "cube_true_z_min_after30": 0.017859279476503433,
+          "cube_est_end": [
+            0.3310532816649487,
+            -0.10573533767656071,
+            0.018000000000000016
+          ],
+          "target_est_end": [
+            0.2597937960358603,
+            -0.12002383179673971
+          ],
+          "target_est_err_m": 0.019138361644411832,
+          "q5_end": -0.17452925412495257,
+          "holding_criterion": false,
+          "near_criterion": true
+        }
+      ]
+    },
+    {
+      "i": 9,
+      "cube_xy": [
+        0.2466935451994344,
+        0.051539041531121654
+      ],
+      "target": [
+        0.3184779049102525,
+        -0.1461415798301575
+      ],
+      "lifted": true,
+      "placed": true,
+      "place_err_m": 0.02327578480567331,
+      "attempts": 3,
+      "collided": false,
+      "skill_calls": [
+        {
+          "skill": "search_observe",
+          "status": "failed",
+          "steps": 90,
+          "wall_s": 0.281,
+          "attempt": 1,
+          "search_err_m": 0.21963324028604947,
+          "cube_visible": false,
+          "cube_est": null,
+          "target_est": [
+            0.33220737023423713,
+            -0.13626818004737318
+          ]
+        },
+        {
+          "skill": "grasp_ground",
+          "status": "failed",
+          "steps": 368,
+          "wall_s": 1.37,
+          "attempt": 1,
+          "reason": "end_miss",
+          "end_err_est_m": 0.0351129938861775,
+          "pitch_deg": 35.973210539421416,
+          "hover_err_m": 0.022700979537655267
+        },
+        {
+          "skill": "retry",
+          "status": "failed",
+          "steps": 464,
+          "wall_s": 1.809,
+          "attempt": 2,
+          "reason": "end_miss",
+          "end_err_est_m": 0.04959028593111817,
+          "pitch_deg": 40.939872015159715,
+          "hover_err_m": 0.024396211525471105,
+          "retry_reason": "regrasp",
+          "mode": "ground"
+        },
+        {
+          "skill": "retry",
+          "status": "success",
+          "steps": 552,
+          "wall_s": 2.114,
+          "attempt": 3,
+          "reason": null,
+          "end_err_est_m": 0.05850835773816096,
+          "pitch_deg": 43.60081519960171,
+          "hover_err_m": 0.041769790367697,
+          "retry_reason": "regrasp",
+          "mode": "ground"
+        },
+        {
+          "skill": "carry_avoid",
+          "status": "failed",
+          "steps": 39,
+          "wall_s": 0.148,
+          "attempt": 3,
+          "reason": "slip"
+        },
+        {
+          "skill": "home",
+          "status": "success",
+          "steps": 180,
+          "wall_s": 0.618,
+          "attempt": 3,
+          "joint_err_rad": 0.0017368827438031728,
+          "collision_steps": 0
+        }
+      ],
+      "carry_segments": [
+        {
+          "steps": 39,
+          "tip_target_est_start_m": 0.1274856372303534,
+          "tip_target_est_end_m": 0.029725339394825346,
+          "tip_target_est_min_m": 0.004430313501318508,
+          "argmin_step_in_seg": 25,
+          "cube_true_end": [
+            0.31981272163197527,
+            -0.12290410099332631,
+            0.017973617332486317
+          ],
+          "cube_true_xy_dist_target_m": 0.02327578480680657,
+          "cube_true_z_min_after30": 0.017973566159740394,
+          "cube_est_end": null,
+          "target_est_end": [
+            0.31077915604737266,
+            -0.15998811637201932
+          ],
+          "target_est_err_m": 0.01584289456692838,
+          "q5_end": -0.17452948415915348,
+          "holding_criterion": false,
+          "near_criterion": true
+        }
+      ]
+    },
+    {
+      "i": 10,
+      "cube_xy": [
+        0.2827511987510049,
+        0.0100029153690947
+      ],
+      "target": [
+        0.255560537150856,
+        -0.1687118795690797
+      ],
+      "lifted": true,
+      "placed": true,
+      "place_err_m": 0.035682888261278724,
+      "attempts": 1,
+      "collided": false,
+      "skill_calls": [
+        {
+          "skill": "search_observe",
+          "status": "success",
+          "steps": 40,
+          "wall_s": 0.142,
+          "attempt": 1,
+          "search_err_m": 0.0299667015094214,
+          "cube_visible": true,
+          "cube_est": [
+            0.28917175575373466,
+            0.005936106194815986,
+            0.018000000000000016
+          ],
+          "target_est": [
+            0.280972772528064,
+            -0.16603800184347384
+          ]
+        },
+        {
+          "skill": "grasp_ground",
+          "status": "success",
+          "steps": 340,
+          "wall_s": 1.288,
+          "attempt": 1,
+          "reason": null,
+          "end_err_est_m": 0.037407651651071766,
+          "pitch_deg": 44.56946022722536,
+          "hover_err_m": 0.020792619220658837
+        },
+        {
+          "skill": "carry_avoid",
+          "status": "failed",
+          "steps": 89,
+          "wall_s": 0.312,
+          "attempt": 1,
+          "reason": "slip"
+        },
+        {
+          "skill": "home",
+          "status": "success",
+          "steps": 180,
+          "wall_s": 0.633,
+          "attempt": 1,
+          "joint_err_rad": 0.0017368827408544803,
+          "collision_steps": 0
+        }
+      ],
+      "carry_segments": [
+        {
+          "steps": 89,
+          "tip_target_est_start_m": 0.16414303143712414,
+          "tip_target_est_end_m": 0.036770329712511096,
+          "tip_target_est_min_m": 0.03448267578450588,
+          "argmin_step_in_seg": 81,
+          "cube_true_end": [
+            0.28997274517331045,
+            -0.15927427108316983,
+            0.017973617332486348
+          ],
+          "cube_true_xy_dist_target_m": 0.03568288826474105,
+          "cube_true_z_min_after30": 0.01719749087840114,
+          "cube_est_end": null,
+          "target_est_end": [
+            0.24351050766916513,
+            -0.16249066637502269
+          ],
+          "target_est_err_m": 0.013561220598291625,
+          "q5_end": -0.17452931256503423,
+          "holding_criterion": false,
+          "near_criterion": true
+        }
+      ]
+    },
+    {
+      "i": 11,
+      "cube_xy": [
+        0.3195802729794771,
+        0.11032827510505278
+      ],
+      "target": [
+        0.28470306054623934,
+        -0.16727022371958294
+      ],
+      "lifted": true,
+      "placed": true,
+      "place_err_m": 0.019302680529631796,
+      "attempts": 1,
+      "collided": false,
+      "skill_calls": [
+        {
+          "skill": "search_observe",
+          "status": "failed",
+          "steps": 90,
+          "wall_s": 0.285,
+          "attempt": 1,
+          "search_err_m": 0.05192409648716917,
+          "cube_visible": false,
+          "cube_est": null,
+          "target_est": [
+            0.32463731511740157,
+            -0.17026515991136834
+          ]
+        },
+        {
+          "skill": "grasp_ground",
+          "status": "success",
+          "steps": 446,
+          "wall_s": 1.51,
+          "attempt": 1,
+          "reason": null,
+          "end_err_est_m": 0.0849549357269147,
+          "pitch_deg": 60.54731602135106,
+          "hover_err_m": 0.02402203448556758
+        },
+        {
+          "skill": "carry_avoid",
+          "status": "failed",
+          "steps": 65,
+          "wall_s": 0.239,
+          "attempt": 1,
+          "reason": "slip"
+        },
+        {
+          "skill": "home",
+          "status": "success",
+          "steps": 180,
+          "wall_s": 0.591,
+          "attempt": 1,
+          "joint_err_rad": 0.0017368827421438363,
+          "collision_steps": 0
+        }
+      ],
+      "carry_segments": [
+        {
+          "steps": 65,
+          "tip_target_est_start_m": 0.13765348063286523,
+          "tip_target_est_end_m": 0.029807258003384414,
+          "tip_target_est_min_m": 0.01328855736942233,
+          "argmin_step_in_seg": 52,
+          "cube_true_end": [
+            0.2678236902056453,
+            -0.17663400141460545,
+            0.017973617332486317
+          ],
+          "cube_true_xy_dist_target_m": 0.019302680534493837,
+          "cube_true_z_min_after30": 0.017600652745610016,
+          "cube_est_end": null,
+          "target_est_end": [
+            0.2904403675962862,
+            -0.1670711763463732
+          ],
+          "target_est_err_m": 0.0057407588386292055,
+          "q5_end": -0.174529189596003,
+          "holding_criterion": false,
+          "near_criterion": true
+        }
+      ]
+    },
+    {
+      "i": 12,
+      "cube_xy": [
+        0.2887266600667946,
+        0.020523356681810823
+      ],
+      "target": [
+        0.3008422944555771,
+        -0.10766078554091374
+      ],
+      "lifted": true,
+      "placed": true,
+      "place_err_m": 0.013516209719423704,
+      "attempts": 1,
+      "collided": false,
+      "skill_calls": [
+        {
+          "skill": "search_observe",
+          "status": "failed",
+          "steps": 90,
+          "wall_s": 0.277,
+          "attempt": 1,
+          "search_err_m": 0.02936014880927969,
+          "cube_visible": false,
+          "cube_est": null,
+          "target_est": [
+            0.31720829392767763,
+            -0.11430823607594676
+          ]
+        },
+        {
+          "skill": "grasp_ground",
+          "status": "success",
+          "steps": 352,
+          "wall_s": 1.178,
+          "attempt": 1,
+          "reason": null,
+          "end_err_est_m": 0.050093944930851,
+          "pitch_deg": 45.73302092967954,
+          "hover_err_m": 0.021034095261512675
+        },
+        {
+          "skill": "carry_avoid",
+          "status": "failed",
+          "steps": 87,
+          "wall_s": 0.282,
+          "attempt": 1,
+          "reason": "slip"
+        },
+        {
+          "skill": "home",
+          "status": "success",
+          "steps": 180,
+          "wall_s": 0.557,
+          "attempt": 1,
+          "joint_err_rad": 0.0017368827434675006,
+          "collision_steps": 0
+        }
+      ],
+      "carry_segments": [
+        {
+          "steps": 87,
+          "tip_target_est_start_m": 0.08490009577817287,
+          "tip_target_est_end_m": 0.03752119233537312,
+          "tip_target_est_min_m": 0.013909851314019823,
+          "argmin_step_in_seg": 64,
+          "cube_true_end": [
+            0.30952686512282135,
+            -0.09730384788687851,
+            0.017973617332486314
+          ],
+          "cube_true_xy_dist_target_m": 0.013516209721809296,
+          "cube_true_z_min_after30": 0.01758504158809036,
+          "cube_est_end": null,
+          "target_est_end": [
+            0.28084198424360873,
+            -0.10404891068891198
+          ],
+          "target_est_err_m": 0.020323829573224834,
+          "q5_end": -0.17252445827685053,
+          "holding_criterion": false,
+          "near_criterion": true
+        }
+      ]
+    },
+    {
+      "i": 13,
+      "cube_xy": [
+        0.2821573107507871,
+        0.01555013819697737
+      ],
+      "target": [
+        0.25424819883287647,
+        -0.12144839077909533
+      ],
+      "lifted": true,
+      "placed": true,
+      "place_err_m": 0.05382657163319529,
+      "attempts": 1,
+      "collided": false,
+      "skill_calls": [
+        {
+          "skill": "search_observe",
+          "status": "timeout",
+          "steps": 90,
+          "wall_s": 0.284,
+          "attempt": 1,
+          "search_err_m": 0.0683068149443319,
+          "cube_visible": true,
+          "cube_est": [
+            0.2767834185060576,
+            0.014801175160513724,
+            0.018000000000000016
+          ],
+          "target_est": [
+            0.27309825005987726,
+            -0.12449069618412278
+          ]
+        },
+        {
+          "skill": "grasp_ground",
+          "status": "success",
+          "steps": 502,
+          "wall_s": 1.736,
+          "attempt": 1,
+          "reason": null,
+          "end_err_est_m": 0.07615775097092041,
+          "pitch_deg": 54.04061545172719,
+          "hover_err_m": 0.02391309871252767
+        },
+        {
+          "skill": "carry_avoid",
+          "status": "failed",
+          "steps": 89,
+          "wall_s": 0.305,
+          "attempt": 1,
+          "reason": "slip"
+        },
+        {
+          "skill": "home",
+          "status": "success",
+          "steps": 180,
+          "wall_s": 0.579,
+          "attempt": 1,
+          "joint_err_rad": 0.001736882743070655,
+          "collision_steps": 0
+        }
+      ],
+      "carry_segments": [
+        {
+          "steps": 89,
+          "tip_target_est_start_m": 0.12589860402881042,
+          "tip_target_est_end_m": 0.040950550478389754,
+          "tip_target_est_min_m": 0.040950550478389754,
+          "argmin_step_in_seg": 88,
+          "cube_true_end": [
+            0.30152185804888376,
+            -0.09570929681499198,
+            0.017973617332486334
+          ],
+          "cube_true_xy_dist_target_m": 0.05382657163301535,
+          "cube_true_z_min_after30": 0.01377231049854618,
+          "cube_est_end": null,
+          "target_est_end": [
+            0.24587841660670423,
+            -0.11003228332415549
+          ],
+          "target_est_err_m": 0.014155591260568449,
+          "q5_end": -0.17039392475168932,
+          "holding_criterion": false,
+          "near_criterion": true
+        }
+      ]
+    },
+    {
+      "i": 14,
+      "cube_xy": [
+        0.29805181876386,
+        -0.10946295291892814
+      ],
+      "target": [
+        0.3039743067327605,
+        0.14719422758277917
+      ],
+      "lifted": true,
+      "placed": true,
+      "place_err_m": 0.023314555626769793,
+      "attempts": 3,
+      "collided": false,
+      "skill_calls": [
+        {
+          "skill": "search_observe",
+          "status": "success",
+          "steps": 90,
+          "wall_s": 0.282,
+          "attempt": 1,
+          "search_err_m": 0.04381781131894529,
+          "cube_visible": true,
+          "cube_est": [
+            0.304129306764063,
+            -0.1170526963505518,
+            0.018000000000000016
+          ],
+          "target_est": [
+            0.3227524101481135,
+            0.1211320743041425
+          ]
+        },
+        {
+          "skill": "grasp_ground",
+          "status": "failed",
+          "steps": 410,
+          "wall_s": 1.314,
+          "attempt": 1,
+          "reason": "end_miss",
+          "end_err_est_m": 0.046466062214062874,
+          "pitch_deg": 40.96438023937458,
+          "hover_err_m": 0.01865370745304497
+        },
+        {
+          "skill": "retry",
+          "status": "failed",
+          "steps": 355,
+          "wall_s": 1.149,
+          "attempt": 2,
+          "reason": "empty_grasp",
+          "hover_err_m": 0.023975056551425893,
+          "cube_z_est": 0.02,
+          "retry_reason": "regrasp",
+          "mode": "ground"
+        },
+        {
+          "skill": "retry",
+          "status": "success",
+          "steps": 521,
+          "wall_s": 1.68,
+          "attempt": 3,
+          "reason": null,
+          "end_err_est_m": 0.07207994384364709,
+          "pitch_deg": 49.56632376592617,
+          "hover_err_m": 0.024610560628910184,
+          "retry_reason": "regrasp",
+          "mode": "ground"
+        },
+        {
+          "skill": "carry_avoid",
+          "status": "failed",
+          "steps": 63,
+          "wall_s": 0.215,
+          "attempt": 3,
+          "reason": "slip"
+        },
+        {
+          "skill": "home",
+          "status": "success",
+          "steps": 180,
+          "wall_s": 0.561,
+          "attempt": 3,
+          "joint_err_rad": 0.0017368827524029517,
+          "collision_steps": 0
+        }
+      ],
+      "carry_segments": [
+        {
+          "steps": 63,
+          "tip_target_est_start_m": 0.2273112178680995,
+          "tip_target_est_end_m": 0.034484474972877974,
+          "tip_target_est_min_m": 0.026091770998234152,
+          "argmin_step_in_seg": 53,
+          "cube_true_end": [
+            0.317368551056792,
+            0.12811117952154683,
+            0.017973617332486785
+          ],
+          "cube_true_xy_dist_target_m": 0.02331455563203284,
+          "cube_true_z_min_after30": 0.017481435137690418,
+          "cube_est_end": null,
+          "target_est_end": [
+            0.29390991987947296,
+            0.14725010358458956
+          ],
+          "target_est_err_m": 0.01006454195978164,
+          "q5_end": -0.17228831762400942,
+          "holding_criterion": false,
+          "near_criterion": true
+        }
+      ]
+    },
+    {
+      "i": 15,
+      "cube_xy": [
+        0.24010484935634788,
+        -0.028515768771153638
+      ],
+      "target": [
+        0.31958559417628674,
+        0.13983927145496108
+      ],
+      "lifted": true,
+      "placed": false,
+      "place_err_m": 0.16491971597328833,
+      "attempts": 3,
+      "collided": false,
+      "skill_calls": [
+        {
+          "skill": "search_observe",
+          "status": "failed",
+          "steps": 90,
+          "wall_s": 0.305,
+          "attempt": 1,
+          "search_err_m": 0.04725766424862356,
+          "cube_visible": false,
+          "cube_est": null,
+          "target_est": [
+            0.3300097951652567,
+            0.10776566229253821
+          ]
+        },
+        {
+          "skill": "grasp_ground",
+          "status": "failed",
+          "steps": 366,
+          "wall_s": 1.318,
+          "attempt": 1,
+          "reason": "end_miss",
+          "end_err_est_m": 0.05424176576711387,
+          "pitch_deg": 36.25019142789108,
+          "hover_err_m": 0.023022935782567092
+        },
+        {
+          "skill": "retry",
+          "status": "failed",
+          "steps": 382,
+          "wall_s": 1.444,
+          "attempt": 2,
+          "reason": "end_miss",
+          "end_err_est_m": 0.05843724931563596,
+          "pitch_deg": 38.10980078904141,
+          "hover_err_m": 0.036066239381535505,
+          "retry_reason": "regrasp",
+          "mode": "ground"
+        },
+        {
+          "skill": "retry",
+          "status": "failed",
+          "steps": 506,
+          "wall_s": 1.882,
+          "attempt": 3,
+          "reason": "end_miss",
+          "end_err_est_m": 0.05265916841404928,
+          "pitch_deg": 38.04354160059546,
+          "hover_err_m": 0.024442814189534656,
+          "retry_reason": "regrasp",
+          "mode": "ground"
+        },
+        {
+          "skill": "home",
+          "status": "success",
+          "steps": 180,
+          "wall_s": 0.62,
+          "attempt": 3,
+          "joint_err_rad": 0.001736882748994649,
+          "collision_steps": 0
+        }
+      ],
+      "carry_segments": []
+    },
+    {
+      "i": 16,
+      "cube_xy": [
+        0.2739762617778572,
+        0.0650162219251561
+      ],
+      "target": [
+        0.3130440794805343,
+        -0.16234072198517924
+      ],
+      "lifted": true,
+      "placed": false,
+      "place_err_m": 0.13435931414994834,
+      "attempts": 3,
+      "collided": false,
+      "skill_calls": [
+        {
+          "skill": "search_observe",
+          "status": "failed",
+          "steps": 90,
+          "wall_s": 0.33,
+          "attempt": 1,
+          "search_err_m": 0.07448492342745315,
+          "cube_visible": false,
+          "cube_est": null,
+          "target_est": [
+            0.324801113638777,
+            -0.1629733326581887
+          ]
+        },
+        {
+          "skill": "grasp_ground",
+          "status": "failed",
+          "steps": 348,
+          "wall_s": 1.301,
+          "attempt": 1,
+          "reason": "end_miss",
+          "end_err_est_m": 0.0409034216433415,
+          "pitch_deg": 35.770890664604345,
+          "hover_err_m": 0.024529112745196275
+        },
+        {
+          "skill": "retry",
+          "status": "failed",
+          "steps": 442,
+          "wall_s": 1.613,
+          "attempt": 2,
+          "reason": "end_miss",
+          "end_err_est_m": 0.05871672030691238,
+          "pitch_deg": 37.35444112287618,
+          "hover_err_m": 0.022848176969455784,
+          "retry_reason": "regrasp",
+          "mode": "ground"
+        },
+        {
+          "skill": "retry",
+          "status": "failed",
+          "steps": 538,
+          "wall_s": 2.021,
+          "attempt": 3,
+          "reason": "end_miss",
+          "end_err_est_m": 0.17721797296064687,
+          "pitch_deg": 71.31900939287873,
+          "hover_err_m": 0.03856249859020777,
+          "retry_reason": "regrasp",
+          "mode": "ground"
+        },
+        {
+          "skill": "home",
+          "status": "success",
+          "steps": 180,
+          "wall_s": 0.606,
+          "attempt": 3,
+          "joint_err_rad": 0.0017368827493886318,
+          "collision_steps": 0
+        }
+      ],
+      "carry_segments": []
+    },
+    {
+      "i": 17,
+      "cube_xy": [
+        0.23521570980428752,
+        -0.012223142646255958
+      ],
+      "target": [
+        0.2856503530668106,
+        0.13694287533115274
+      ],
+      "lifted": false,
+      "placed": false,
+      "place_err_m": 0.15743109488917253,
+      "attempts": 3,
+      "collided": false,
+      "skill_calls": [
+        {
+          "skill": "search_observe",
+          "status": "failed",
+          "steps": 90,
+          "wall_s": 0.292,
+          "attempt": 1,
+          "search_err_m": 0.04705007638754242,
+          "cube_visible": false,
+          "cube_est": null,
+          "target_est": [
+            0.30740113073310826,
+            0.10609807462052849
+          ]
+        },
+        {
+          "skill": "grasp_ground",
+          "status": "failed",
+          "steps": 505,
+          "wall_s": 1.634,
+          "attempt": 1,
+          "reason": "end_miss",
+          "end_err_est_m": 0.1177728615704755,
+          "pitch_deg": -44.33232840812686,
+          "hover_err_m": 0.16696946654553907
+        },
+        {
+          "skill": "retry",
+          "status": "failed",
+          "steps": 505,
+          "wall_s": 1.646,
+          "attempt": 2,
+          "reason": "end_miss",
+          "end_err_est_m": 0.11572207131916691,
+          "pitch_deg": -43.36436117778659,
+          "hover_err_m": 0.10764834116210636,
+          "retry_reason": "regrasp",
+          "mode": "ground"
+        },
+        {
+          "skill": "retry",
+          "status": "failed",
+          "steps": 514,
+          "wall_s": 1.774,
+          "attempt": 3,
+          "reason": "end_miss",
+          "end_err_est_m": 0.16019977754372497,
+          "pitch_deg": 58.56792231750053,
+          "hover_err_m": 0.1267281707027495,
+          "retry_reason": "regrasp",
+          "mode": "ground"
+        },
+        {
+          "skill": "home",
+          "status": "success",
+          "steps": 180,
+          "wall_s": 0.641,
+          "attempt": 3,
+          "joint_err_rad": 0.0017368827493242998,
+          "collision_steps": 0
+        }
+      ],
+      "carry_segments": []
+    },
+    {
+      "i": 18,
+      "cube_xy": [
+        0.24898144462928204,
+        -0.09969295423249745
+      ],
+      "target": [
+        0.28978593642711814,
+        0.13600644016381597
+      ],
+      "lifted": false,
+      "placed": false,
+      "place_err_m": 0.3831676374925227,
+      "attempts": 3,
+      "collided": false,
+      "skill_calls": [
+        {
+          "skill": "search_observe",
+          "status": "success",
+          "steps": 39,
+          "wall_s": 0.139,
+          "attempt": 1,
+          "search_err_m": 0.022934520078132476,
+          "cube_visible": true,
+          "cube_est": [
+            0.26417846351963126,
+            -0.10364783247769907,
+            0.018000000000000016
+          ],
+          "target_est": [
+            0.2951860500562668,
+            0.13090160002970255
+          ]
+        },
+        {
+          "skill": "grasp_ground",
+          "status": "failed",
+          "steps": 484,
+          "wall_s": 1.907,
+          "attempt": 1,
+          "reason": "empty_grasp",
+          "hover_err_m": 0.15640325721191328,
+          "cube_z_est": 0.018000000000000016
+        },
+        {
+          "skill": "retry",
+          "status": "failed",
+          "steps": 484,
+          "wall_s": 1.937,
+          "attempt": 2,
+          "reason": "empty_grasp",
+          "hover_err_m": 0.16162453330465223,
+          "cube_z_est": 0.02,
+          "retry_reason": "regrasp",
+          "mode": "ground"
+        },
+        {
+          "skill": "retry",
+          "status": "failed",
+          "steps": 523,
+          "wall_s": 1.9,
+          "attempt": 3,
+          "reason": "end_miss",
+          "end_err_est_m": 0.24365261162472454,
+          "pitch_deg": 41.07033955744257,
+          "hover_err_m": 0.16505936362263798,
+          "retry_reason": "regrasp",
+          "mode": "ground"
+        },
+        {
+          "skill": "home",
+          "status": "success",
+          "steps": 180,
+          "wall_s": 0.617,
+          "attempt": 3,
+          "joint_err_rad": 0.0017368827478273234,
+          "collision_steps": 0
+        }
+      ],
+      "carry_segments": []
+    },
+    {
+      "i": 19,
+      "cube_xy": [
+        0.27049586376848217,
+        0.13870687435382695
+      ],
+      "target": [
+        0.26865260675695374,
+        -0.14229123759783563
+      ],
+      "lifted": true,
+      "placed": true,
+      "place_err_m": 0.021929364715427696,
+      "attempts": 3,
+      "collided": false,
+      "skill_calls": [
+        {
+          "skill": "search_observe",
+          "status": "failed",
+          "steps": 90,
+          "wall_s": 0.28,
+          "attempt": 1,
+          "search_err_m": 0.21974928265468371,
+          "cube_visible": false,
+          "cube_est": null,
+          "target_est": [
+            0.2783762835812862,
+            -0.1433500987144724
+          ]
+        },
+        {
+          "skill": "grasp_ground",
+          "status": "failed",
+          "steps": 524,
+          "wall_s": 1.879,
+          "attempt": 1,
+          "reason": "end_miss",
+          "end_err_est_m": 0.032893712616295416,
+          "pitch_deg": 38.72039983999441,
+          "hover_err_m": 0.032357690665899184
+        },
+        {
+          "skill": "retry",
+          "status": "success",
+          "steps": 366,
+          "wall_s": 1.382,
+          "attempt": 2,
+          "reason": null,
+          "end_err_est_m": 0.06010950346829828,
+          "pitch_deg": 47.69092749668946,
+          "hover_err_m": 0.024314616034035234,
+          "retry_reason": "regrasp",
+          "mode": "ground"
+        },
+        {
+          "skill": "carry_avoid",
+          "status": "failed",
+          "steps": 117,
+          "wall_s": 0.501,
+          "attempt": 2,
+          "reason": "slip"
+        },
+        {
+          "skill": "retry",
+          "status": "failed",
+          "steps": 356,
+          "wall_s": 1.279,
+          "attempt": 3,
+          "reason": "empty_grasp",
+          "hover_err_m": 0.024271592258431472,
+          "cube_z_est": 0.02,
+          "retry_reason": "regrasp",
+          "mode": "ground"
+        },
+        {
+          "skill": "home",
+          "status": "success",
+          "steps": 180,
+          "wall_s": 0.623,
+          "attempt": 3,
+          "joint_err_rad": 0.0017368827461392742,
+          "collision_steps": 0
+        }
+      ],
+      "carry_segments": [
+        {
+          "steps": 117,
+          "tip_target_est_start_m": 0.12911041271545268,
+          "tip_target_est_end_m": 0.02862835123608732,
+          "tip_target_est_min_m": 0.026322247015939687,
+          "argmin_step_in_seg": 108,
+          "cube_true_end": [
+            0.34142064099986696,
+            -0.09627655187752665,
+            0.017973617332486345
+          ],
+          "cube_true_xy_dist_target_m": 0.08609609810854729,
+          "cube_true_z_min_after30": 0.01777008070133874,
+          "cube_est_end": [
+            0.34723887715846785,
+            -0.09533902933858886,
+            0.018000000000000016
+          ],
+          "target_est_end": [
+            0.26134454661080375,
+            -0.13084455295337277
+          ],
+          "target_est_err_m": 0.013580660236141965,
+          "q5_end": -0.17452955941896128,
+          "holding_criterion": false,
+          "near_criterion": true
+        }
+      ]
+    }
+  ]
+}

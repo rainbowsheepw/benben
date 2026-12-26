@@ -161,7 +161,7 @@ def _ray(cam, Rc, u, v):
     return d / np.linalg.norm(d)
 
 
-def estimate_v3(img, cube_area_k=None):
+def estimate_v3(img, cube_area_k=None, plane_fusion=True):
     """从 v3 腕部图像估计方块 xyz、目标区 xy、障碍物列表。"""
     k = CUBE_AREA_K_V3 if cube_area_k is None else cube_area_k
     cam, Rc = camera_pose_v3()
@@ -176,7 +176,7 @@ def estimate_v3(img, cube_area_k=None):
         # 桌面平面求交融合：方块在桌面时质心射线交 z=0.018 平面
         # 比视面积测距更准（尤其方块在画面边缘被截断/部分遮挡时）；
         # 两者距离接近才采用，避免搬运中方块离桌时误判
-        if d[2] < -0.05:
+        if plane_fusion and d[2] < -0.05:
             t = (0.018 - cam[2]) / d[2]
             if 0 < t < 1.2 and abs(t - dist) < 0.35 * dist:
                 est = cam + d * t
@@ -224,11 +224,12 @@ class VisionTrackerV3:
         self.cube_vel = np.zeros(3)
         self.rng = np.random.default_rng(7)
         self.last_img = None
+        self.plane_fusion = True  # 空中抓取时关（物体不在桌面）
 
     def update(self, gripper_closed=False):
         img = render_v3(self.target_zone, self.obstacles, rng=self.rng)
         self.last_img = img
-        est = estimate_v3(img)
+        est = estimate_v3(img, plane_fusion=self.plane_fusion)
         prev = self.cube_est
         if est["cube"] is not None:
             if self.cube_est is None:
@@ -289,7 +290,7 @@ if __name__ == "__main__":
         if i == 0:
             projection_report()
         img = render_v3(target, obstacles, rng=rng)
-        est = estimate_v3(img)
+        est = estimate_v3(img, plane_fusion=self.plane_fusion)
         obs_seen += len(est["obstacles"])
         obs_tot += len(obstacles)
         if est["cube"] is not None:

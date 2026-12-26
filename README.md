@@ -252,7 +252,7 @@ up=-Rc[:,2]（与 `wrist_camera_v2` 合成渲染完全一致）；相机头/支�
 - [x] v0.6 修复后场景 DAgger 微调：简单可解避障 + Sim2Real
       域随机化，简单场景抓取92%/搬运54%/接触0-2%，
       域随机化扰动 94%/54%/4%，旧难场景 96%/54%/6%
-- [ ] v0.7 小脑技能化：按「大脑/小脑」架构把策略拆成带参数
+- [x] v0.7 小脑技能化（2026-12-26 完成，v0.7.1 补组合链短板）：按「大脑/小脑」架构把策略拆成带参数
       schema/前置条件/成功判据的技能工具（搜索观测、避障到位、
       抓取、搬运放置）；ACT 架构与 LeRobot 对齐
 - [ ] 硬件：采购 SO-101 零件（约 ¥682）+ 3D 打印，组装标定
@@ -328,3 +328,123 @@ eval_video 脚本的双相机覆盖，v06_v2 另加水平翻转与训练合成�
 - Sim2Real 清单中「镜像需翻转/云台差异」两项已根治移除；
   其余差距（真实图像、手眼标定等）不变。指标见
   metrics_camera_v3.json。
+
+### v0.7 小脑技能化拆分（2026-12-26）
+
+用户要求拆成多个模型、一个模型一个技能，并逐步补充技能箱，
+最终 10 个技能（`skills_v07.py`，`SKILL_SPECS` 为工具 schema：
+参数/前置条件/成功判据/超时/结构化失败返回，供云端大脑调度）：
+
+学习技能（独立 MLP，腕部 v3 视觉估计+本体感知，无特权信息）：
+- `search_observe()` 搜索观测（air=True 时关桌面平面融合）
+- `grasp_ground(target,end_pose)` 地面抓取停到指定位置角度
+- `grasp_air(target,end_pose)` 空中抓取接递物（自适应接近俯仰；
+  学习模型 approach + 视觉伺服 advance/close/move_end 混合执行，
+  纯学习闭环因空中视觉高度估计偏差成功率~0）
+- `carry_avoid(dest)` 持物避障搬运
+- `place_ground(zone)` 桌面放置
+- `place_air(pose)` 空中递交保持等取走（取走检测/超时）
+轨迹/调度技能（确定性，非学习模型）：
+- `retry(reason,mode,end_pose)` 失败重试
+- `home()` 安全归位（抬升+关节插值+精确到位）
+- `self_check()` 自检表演（逐关节扫描/波浪联动/夹爪节奏/相机
+  自检，每关节 pass/warn/fail 报告）
+- `hold()` 第三只手（夹住工件后柔顺示教掰到角度锁定保持供
+  焊接，夹持力全程保持、抗扰动、可微调重锁；也是遥操作
+  示教数据采集基础）
+
+执行层：安全滤波、阶段夹爪规则（持物夹紧/接近张开/闭合夹紧）、
+本体感知成功判据（末端位姿+夹爪开度，持物时视觉估计偏差大）。
+训练：search/carry/place_ground 由 v0.6.1 数据集按阶段切分
+大模型重训；grasp_ground 用 v0.6.1 抓取阶段数据补结束位姿
+特征增强 + 随机结束位姿专家示范；grasp_air/place_air 专家
+示范+DAgger。现实场景评估 `eval_realistic_v07.py`（杂物/尺寸
+朝向/靠边/手晃遮挡/真实障碍形状/目标遮挡，DR 全程）。
+
+指标（`metrics_v0.7.json`，seed999 简单可解 50 集）：
+- 组合链标准档：抓取(lift) 88% / 放置 58% / 接触 8%
+  （v0.6.1 单模型 98%/72%/4%，技能拆分有回归，如实记录）
+- 组合链域随机化档：78% / 36% / 6%（v0.6.1 为 98%/60%/2%）
+- grasp_ground 随机结束位姿 40%（held 44%）
+- grasp_air 随机结束位姿 32%（held 34%，专家严格成功约 30%）
+- place_air 94%（到达误差 3.5cm，保持 std 4.1mm）
+- home 97%（随机初始姿态，接触 0）
+- self_check 正常误报 0，注入故障（肘限位/腕滚转偏差/肩限位）
+  全部检出
+- hold 姿态锁定 100%（扰动最大偏差 0.0047rad，恢复误差
+  0.0009rad）；薄板（100×70×8mm）夹持失败（板宽超颚口滑脱），
+  第三只手完整流程待板件夹持方式改进（夹板边/小板）
+- 现实场景（DR 全程）：grasp_ground 杂物+尺寸28-44mm+朝向+
+  靠边 7.5%；grasp_air 手晃+遮挡 10%；组合链真实障碍+边缘
+  目标 lift 67.5%/place 25%；place_air 80%
+- 演示 `benben_v0.7_demo.mp4`：3 集（组合链/空中交接
+  grasp_air→place_air/self_check+hold+home），画面标注当前
+  技能名，抽帧自检见 eval_video_v07_check.json。
+
+下一步：技能版基础已打好但组合链弱于单模型，优先补
+grasp_ground/carry 的 DAgger 与现实场景数据（尺寸/朝向/杂物）；
+RL v0.8 按用户节奏暂缓，等技能版确认后再启动。
+
+### v0.7.1 组合链补短板：carry 滑脱根因修复（2026-12-26）
+
+诊断（`diag_chain_v071.py` 20 集标准链 + `diag_trace_v071.py`
+逐歩轨迹 + `diag_place_v071.py`）：v0.7 carry 成功率 0 不是
+判据问题——near 判据 15/15 满足（末端距 target_est 末值中位
+3.8cm、最小中位 2.6cm）、target_est 误差中位仅 1.6cm；是真
+滑脱：夹爪 q5 从持物约 0.24 被执行层每步 -0.025 斜坡压紧
+蠕变下降，方块在 carry 第 16-119 步（中位约 76 步）脱落，
+落点距目标中位约 2.7cm（多已进目标区，故 place 靠兜底）。
+根源是 v0.7 组合链持物时长过长：grasp 多了 move_end 段，
+carry 又固定跑满 165 步（观测无时间特征，模型到点只能徘徊），
+超过握持蠕变极限（v0.3 已知：强压紧挤出、搬运越慢滑得越多）。
+place_ground 几乎不被调用的另一半原因：其 open 转移条件要求
+估计距离 <2.5cm，target_est 误差使之常不触发，夹爪在桌面
+推挤方块 60-121 步直至挤出。grasp end_miss（12/20）时调度层
+盲目 retry，hover 张开夹爪扔掉已抓起的方块重抓。
+
+修复（`skills_v071.py`，v0.7 `skills_v07.py` 未改、旧模型仍可
+加载；成功判据全部不变）：
+- carry_avoid 到达即结束：tip 距 target_est <5.5cm 且持物
+  （q5 判据不变）且 t>=20 即成功，不再固定跑满 165 步。
+- slip 检测加本体信号（q5 snap <-0.10 = 空夹）；视觉低位
+  判据只在 cube_est 非 None 时启用（原默认估计值会误报）。
+- place_ground：方块估计落桌（z<3cm）且末端低（<8cm）即
+  松开；空夹但估计方块已落入目标区时走松开撤退。
+- 调度层：grasp end_miss 但本体确认持物（q5 + cube_est
+  z>8cm）直接 carry；落入目标区兜底改用视觉估计（原用真值）。
+- 夹爪位置伺服保持试过并否决：消融 20 集 place 仅 10%
+  （预紧力不足），保留斜坡压紧、靠缩短持物时长治蠕变。
+- DAgger（`train_v071.py`，组合链真实分布 90 集、一半 DR、
+  布局 seed31000 与评估不重叠；专家标签可用真值，运行时
+  只用腕部视觉+本体）：search_observe +3198 样本、
+  place_ground +3711 样本微调采用；carry_avoid +1220 样本
+  版 20 集 carry 成功率 25%（执行修复后 v0.7 carry 模型
+  75%），已否决、保留 v0.7 carry 模型。采集集 lift 79/90、
+  placed 59/90；训练耗时 carry 361s/place 188s/search 56s。
+
+指标（`metrics_v0.7.1.json`，同协议 seed999 50 布局）：
+- 标准档：lift **94%** / place **64%** / 接触 8%
+  （v0.7 为 88%/58%/8%；v0.6.1 单模型 98%/72%/4%）
+- 域随机化档：lift 76% / place **38%** / 接触 4%
+  （v0.7 为 78%/36%/6%）
+- 技能成功率标准档：search_observe 48%→**92%**、
+  carry_avoid 0%→**73%**（52 次调用）、place_ground
+  0 次调用→38 次调用 **55%**、grasp_ground 26%→24%
+  （end_miss 仍多，靠调度层持物直通 carry）、home 100%
+- DR 档技能：search 24%→86%、carry 36%→87%、
+  place_ground 9 次 33%→27 次 48%
+- 泛化参考 seed2027：标准 lift90%/place56%/接触6%，
+  DR lift70%/place40%/接触0%
+- 消融（20 集）：early-exit only place45%、servo only 10%、
+  both 5%、执行修复全开 65%、+search/place DAgger 70%
+
+文件：`skills_v071.py`、`skill_models_v0.7.1.pkl`（search/
+place 为 DAgger 微调版，其余同 v0.7）、`diag_chain_v071.*`、
+`diag_trace_v071.*`、`diag_place_v071.*`、`ablation_v071.*`、
+`train_v071.py`、`bc_dataset_v0.7.1_dagger.npz`、
+`eval_chain_v071.py`、`chain_eval_v071_*.json`、
+`metrics_v0.7.1.json`。演示视频未做（待用户确认）。
+
+下一步：grasp_ground end_miss（move_end 到位）与 DR 档 lift
+是主要短板；carry DAgger 标签需改时间无关专家（位置反馈式）
+再试；RL v0.8 继续暂缓。
